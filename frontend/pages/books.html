@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Catalog - Library Management</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/books.css">
+  <link rel="stylesheet" href="../css/tables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fa-solid fa-book-bookmark"></i>
+        <h2>Library Portal</h2>
+      </div>
+      <ul class="sidebar-menu" id="sidebar-menu-items">
+        <!-- Injected based on role -->
+      </ul>
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="btn btn-danger" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div>
+          <h3>Book Management & Catalog</h3>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">U</div>
+          <div class="user-info">
+            <div class="user-name">User</div>
+            <div class="user-role">ROLE</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Library Books</h1>
+            <p class="page-subtitle">Search, filter, and manage library collection</p>
+          </div>
+          <div id="admin-actions">
+            <!-- Add Book Button (Admin Only) -->
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" class="form-control" placeholder="Search by title, author, or ISBN...">
+          </div>
+        </div>
+
+        <!-- Books Cards Grid -->
+        <div class="books-grid" id="books-container">
+          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+            Loading books catalog...
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Book Modal (Admin) -->
+  <div class="modal-overlay" id="book-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="book-modal-title">Add New Book</h3>
+        <button class="modal-close" onclick="closeBookModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="book-form">
+        <input type="hidden" id="book-id">
+        
+        <div class="form-group">
+          <label for="book-title">Title *</label>
+          <input type="text" id="book-title" class="form-control" required placeholder="e.g. Effective Java">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="book-author">Author *</label>
+            <input type="text" id="book-author" class="form-control" required placeholder="Joshua Bloch">
+          </div>
+          <div class="form-group">
+            <label for="book-isbn">ISBN *</label>
+            <input type="text" id="book-isbn" class="form-control" required placeholder="978-0134685991">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="book-publisher">Publisher</label>
+            <input type="text" id="book-publisher" class="form-control" placeholder="Addison-Wesley">
+          </div>
+          <div class="form-group">
+            <label for="book-year">Publication Year</label>
+            <input type="number" id="book-year" class="form-control" placeholder="2018">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="book-category">Category *</label>
+            <select id="book-category" class="form-control" required>
+              <option value="">Select Category</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="book-copies">Total Copies *</label>
+            <input type="number" id="book-copies" class="form-control" required min="1" value="5">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+          <button type="button" class="btn btn-secondary" onclick="closeBookModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/books.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = checkAuth();
+      if (!user) return;
+      updateNavbarUser();
+
+      // Render Dynamic Sidebar Links
+      const sidebarMenu = document.getElementById('sidebar-menu-items');
+      if (user.role === 'ADMIN') {
+        sidebarMenu.innerHTML = `
+          <li><a href="admin-dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+          <li><a href="books.html" class="active"><i class="fa-solid fa-book"></i> Book Catalog</a></li>
+          <li><a href="students.html"><i class="fa-solid fa-users"></i> Students</a></li>
+          <li><a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a></li>
+        `;
+        document.getElementById('admin-actions').innerHTML = `
+          <button class="btn btn-primary" onclick="openAddBookModal()">
+            <i class="fa-solid fa-plus"></i> Add New Book
+          </button>
+        `;
+      } else {
+        sidebarMenu.innerHTML = `
+          <li><a href="student-dashboard.html"><i class="fa-solid fa-house"></i> My Dashboard</a></li>
+          <li><a href="books.html" class="active"><i class="fa-solid fa-book-open"></i> Browse Books</a></li>
+        `;
+      }
+
+      loadCategoriesDropdown();
+      renderBooksPage(user.role);
+
+      // Live Search Listener
+      const searchInput = document.getElementById('search-input');
+      let searchTimeout;
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          searchBooksHandler(e.target.value, user.role);
+        }, 300);
+      });
+
+      // Save Form Submit
+      document.getElementById('book-form').addEventListener('submit', handleSaveBook);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Library Management</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/tables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fa-solid fa-book-reader"></i>
+        <h2>Student Portal</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="student-dashboard.html" class="active"><i class="fa-solid fa-house"></i> My Dashboard</a></li>
+        <li><a href="books.html"><i class="fa-solid fa-book-open"></i> Browse Books</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="btn btn-danger" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div>
+          <h3>Student Portal</h3>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">S</div>
+          <div class="user-info">
+            <div class="user-name">Student Name</div>
+            <div class="user-role">STUDENT</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Welcome Back!</h1>
+            <p class="page-subtitle">Track your borrowed books and explore the library catalog</p>
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-blue"><i class="fa-solid fa-book-open"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-total-books">0</div>
+              <div class="stat-label">Library Books Available</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-amber"><i class="fa-solid fa-hand-holding-book"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-issued-books">0</div>
+              <div class="stat-label">My Borrowed Books</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-red"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-overdue-books">0</div>
+              <div class="stat-label">Due Soon / Overdue</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Borrowing History Table -->
+        <div class="table-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color);">
+            <h3>My Borrowing History</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Book Title</th>
+                  <th>ISBN</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="student-tx-table-body">
+                <tr><td colspan="5" style="text-align: center;">Loading your borrowing history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = checkAuth('STUDENT');
+      if (user) {
+        updateNavbarUser();
+        loadStudentDashboard(user.studentId);
+      }
+    });
+  </script>
+</body>
+</html>

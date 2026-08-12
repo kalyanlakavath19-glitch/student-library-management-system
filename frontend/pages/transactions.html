@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue & Return Transactions - Library Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/tables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fa-solid fa-book-bookmark"></i>
+        <h2>Library Portal</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="books.html"><i class="fa-solid fa-book"></i> Book Catalog</a></li>
+        <li><a href="students.html"><i class="fa-solid fa-users"></i> Students</a></li>
+        <li><a href="transactions.html" class="active"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="btn btn-danger" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div>
+          <h3>Issue & Return Book Operations</h3>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">ADMIN</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Book Transactions</h1>
+            <p class="page-subtitle">Issue books to registered students and record returns</p>
+          </div>
+        </div>
+
+        <!-- Issue Book Card Form -->
+        <div class="table-card" style="padding: 28px; margin-bottom: 32px;">
+          <h3 style="margin-bottom: 20px;"><i class="fa-solid fa-hand-holding-book"></i> Issue Book to Student</h3>
+          
+          <form id="issue-form" style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: end;">
+            <div class="form-group" style="margin: 0;">
+              <label for="issue-student">Select Student *</label>
+              <select id="issue-student" class="form-control" required>
+                <option value="">Loading students...</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin: 0;">
+              <label for="issue-book">Select Book *</label>
+              <select id="issue-book" class="form-control" required>
+                <option value="">Loading available books...</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin: 0;">
+              <label for="issue-duedate">Due Date (Optional)</label>
+              <input type="date" id="issue-duedate" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="height: 44px;">
+              <i class="fa-solid fa-paper-plane"></i> Issue Book
+            </button>
+          </form>
+        </div>
+
+        <!-- All Transactions Table -->
+        <div class="table-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color);">
+            <h3>Transaction History</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Tx ID</th>
+                  <th>Student</th>
+                  <th>Book</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-table-body">
+                <tr><td colspan="7" style="text-align:center;">Loading transactions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/transactions.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = checkAuth('ADMIN');
+      if (user) {
+        updateNavbarUser();
+        loadIssueDropdowns();
+        renderTransactionsPage();
+
+        document.getElementById('issue-form').addEventListener('submit', handleIssueBook);
+      }
+    });
+  </script>
+</body>
+</html>

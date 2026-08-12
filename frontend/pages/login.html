@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Student Library Management System</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-brand"><i class="fa-solid fa-book-open-reader"></i></div>
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-subtitle">Login to access your library dashboard</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+        <input type="email" id="login-email" class="form-control" placeholder="admin@library.com or student@library.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-btn">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have a student account? <a href="register.html">Register here</a>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      handleLogin(email, password);
+    });
+  </script>
+</body>
+</html>

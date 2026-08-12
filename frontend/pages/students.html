@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management - Library System</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/tables.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fa-solid fa-book-bookmark"></i>
+        <h2>Library Portal</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="books.html"><i class="fa-solid fa-book"></i> Book Catalog</a></li>
+        <li><a href="students.html" class="active"><i class="fa-solid fa-users"></i> Students</a></li>
+        <li><a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="btn btn-danger" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div>
+          <h3>Student Directory Management</h3>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">ADMIN</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Registered Students</h1>
+            <p class="page-subtitle">View, edit, or register student library accounts</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="openAddStudentModal()">
+              <i class="fa-solid fa-user-plus"></i> Add Student
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Roll Number</th>
+                  <th>Department</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body">
+                <tr><td colspan="7" style="text-align:center;">Loading students...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Student Modal -->
+  <div class="modal-overlay" id="student-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="student-modal-title">Add Student</h3>
+        <button class="modal-close" onclick="closeStudentModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="student-form">
+        <input type="hidden" id="student-id">
+
+        <div class="form-group">
+          <label for="student-name">Full Name *</label>
+          <input type="text" id="student-name" class="form-control" required placeholder="John Doe">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="student-email">Email Address *</label>
+            <input type="email" id="student-email" class="form-control" required placeholder="john@student.com">
+          </div>
+          <div class="form-group">
+            <label for="student-roll">Roll Number *</label>
+            <input type="text" id="student-roll" class="form-control" required placeholder="CSE2024001">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="student-dept">Department *</label>
+            <input type="text" id="student-dept" class="form-control" required placeholder="Computer Science">
+          </div>
+          <div class="form-group">
+            <label for="student-year">Year *</label>
+            <select id="student-year" class="form-control" required>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4" selected>4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="student-phone">Phone Number *</label>
+            <input type="tel" id="student-phone" class="form-control" required placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label for="student-password">Password (Optional)</label>
+            <input type="password" id="student-password" class="form-control" placeholder="Leave blank to keep current">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+          <button type="button" class="btn btn-secondary" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/students.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = checkAuth('ADMIN');
+      if (user) {
+        updateNavbarUser();
+        renderStudentsPage();
+        document.getElementById('student-form').addEventListener('submit', handleSaveStudent);
+      }
+    });
+  </script>
+</body>
+</html>
