@@ -8,11 +8,17 @@ async function apiRequest(endpoint, method = 'GET', body = null) {
   const headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json'
-  };
+};
 
-  if (token) {
+const isAuthEndpoint =
+    endpoint === '/auth/login' ||
+    endpoint === '/auth/register';
+
+const token = localStorage.getItem('jwt_token');
+
+if (token && !isAuthEndpoint) {
     headers['Authorization'] = `Bearer ${token}`;
-  }
+}
 
   const config = {
     method,

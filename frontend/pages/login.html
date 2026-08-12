@@ -43,9 +43,31 @@
   <script>
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      handleLogin(email, password);
+      const form = this;
+    const button = form.querySelector('button[type="submit"]');
+
+    // Prevent duplicate submissions
+    if (button.disabled) {
+        return;
+    }
+
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    // Disable button immediately
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+
+    try {
+         handleLogin(email, password);
+    } finally {
+        // Re-enable only if user is still on this page
+        button.disabled = false;
+        button.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Login';
+    }
+      // const email = document.getElementById('login-email').value;
+      // const password = document.getElementById('login-password').value;
+      // handleLogin(email, password);
     });
   </script>
 </body>

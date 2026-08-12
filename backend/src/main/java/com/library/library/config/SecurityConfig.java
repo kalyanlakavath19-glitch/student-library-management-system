@@ -1,5 +1,6 @@
-package com.library.library.security;
+package com.library.library.config;
 
+import com.library.library.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
