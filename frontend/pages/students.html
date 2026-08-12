@@ -24,7 +24,7 @@
         <li><a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a></li>
       </ul>
       <div class="sidebar-footer">
-        <button onclick="handleLogout()" class="btn btn-danger" style="width: 100%; justify-content: center;">
+        <button onclick="handleLogout()" class="btn btn-danger btn-full-center">
           <i class="fa-solid fa-right-from-bracket"></i> Logout
         </button>
       </div>
@@ -76,7 +76,7 @@
                 </tr>
               </thead>
               <tbody id="students-table-body">
-                <tr><td colspan="7" style="text-align:center;">Loading students...</td></tr>
+                <tr><td colspan="7" class="text-center">Loading students...</td></tr>
               </tbody>
             </table>
           </div>
@@ -90,7 +90,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="student-modal-title">Add Student</h3>
-        <button class="modal-close" onclick="closeStudentModal()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="modal-close" onclick="closeStudentModal()" title="Close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="student-form">
         <input type="hidden" id="student-id">
@@ -100,7 +100,7 @@
           <input type="text" id="student-name" class="form-control" required placeholder="John Doe">
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-col">
           <div class="form-group">
             <label for="student-email">Email Address *</label>
             <input type="email" id="student-email" class="form-control" required placeholder="john@student.com">
@@ -111,7 +111,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-col">
           <div class="form-group">
             <label for="student-dept">Department *</label>
             <input type="text" id="student-dept" class="form-control" required placeholder="Computer Science">
@@ -127,7 +127,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-col">
           <div class="form-group">
             <label for="student-phone">Phone Number *</label>
             <input type="tel" id="student-phone" class="form-control" required placeholder="9876543210">
@@ -138,7 +138,7 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-secondary" onclick="closeStudentModal()">Cancel</button>
           <button type="submit" class="btn btn-primary">Save Student</button>
         </div>

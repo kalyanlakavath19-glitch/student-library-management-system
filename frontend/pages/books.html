@@ -22,7 +22,7 @@
         <!-- Injected based on role -->
       </ul>
       <div class="sidebar-footer">
-        <button onclick="handleLogout()" class="btn btn-danger" style="width: 100%; justify-content: center;">
+        <button onclick="handleLogout()" class="btn btn-danger btn-full-center">
           <i class="fa-solid fa-right-from-bracket"></i> Logout
         </button>
       </div>
@@ -66,7 +66,7 @@
 
         <!-- Books Cards Grid -->
         <div class="books-grid" id="books-container">
-          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+          <div class="placeholder-box">
             Loading books catalog...
           </div>
         </div>
@@ -79,7 +79,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="book-modal-title">Add New Book</h3>
-        <button class="modal-close" onclick="closeBookModal()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="modal-close" onclick="closeBookModal()" title="Close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="book-form">
         <input type="hidden" id="book-id">
@@ -89,7 +89,7 @@
           <input type="text" id="book-title" class="form-control" required placeholder="e.g. Effective Java">
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-col">
           <div class="form-group">
             <label for="book-author">Author *</label>
             <input type="text" id="book-author" class="form-control" required placeholder="Joshua Bloch">
@@ -100,7 +100,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-col">
           <div class="form-group">
             <label for="book-publisher">Publisher</label>
             <input type="text" id="book-publisher" class="form-control" placeholder="Addison-Wesley">
@@ -111,7 +111,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-col">
           <div class="form-group">
             <label for="book-category">Category *</label>
             <select id="book-category" class="form-control" required>
@@ -124,7 +124,7 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-secondary" onclick="closeBookModal()">Cancel</button>
           <button type="submit" class="btn btn-primary">Save Book</button>
         </div>

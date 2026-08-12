@@ -11,16 +11,16 @@ function checkAuth(requiredRole = null) {
   const user = getCurrentUser();
 
   if (!token || !user) {
-    window.location.href = '/pages/login.html';
+    window.location.href = 'login.html';
     return null;
   }
 
   if (requiredRole && user.role !== requiredRole) {
     showToast('Unauthorized access to this page', 'error');
     if (user.role === 'ADMIN') {
-      window.location.href = '/pages/admin-dashboard.html';
+      window.location.href = 'admin-dashboard.html';
     } else {
-      window.location.href = '/pages/student-dashboard.html';
+      window.location.href = 'student-dashboard.html';
     }
     return null;
   }
@@ -58,9 +58,9 @@ async function handleLogin(email, password) {
 
     setTimeout(() => {
       if (data.role === 'ADMIN') {
-        window.location.href = '/pages/admin-dashboard.html';
+        window.location.href = 'admin-dashboard.html';
       } else {
-        window.location.href = '/pages/student-dashboard.html';
+        window.location.href = 'student-dashboard.html';
       }
     }, 800);
   } catch (error) {
@@ -73,7 +73,7 @@ async function handleRegister(formData) {
     await apiPost('/auth/register', formData);
     showToast('Registration successful! Please log in.', 'success');
     setTimeout(() => {
-      window.location.href = '/pages/login.html';
+      window.location.href = 'login.html';
     }, 1200);
   } catch (error) {
     showToast(error.message || 'Registration failed', 'error');
@@ -84,6 +84,6 @@ function handleLogout() {
   localStorage.clear();
   showToast('Logged out successfully', 'info');
   setTimeout(() => {
-    window.location.href = '/pages/login.html';
+    window.location.href = 'login.html';
   }, 500);
 }
