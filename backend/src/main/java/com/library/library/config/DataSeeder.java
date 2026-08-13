@@ -18,11 +18,30 @@ public class DataSeeder {
             BookRepository bookRepository,
             PasswordEncoder passwordEncoder) {
         return args -> {
-            // Seed Admin if missing
-            if (!userRepository.existsByEmail("admin@library.com")) {
+            // Seed or update Admin password
+            userRepository.findByEmail("admin@library.com").ifPresentOrElse(admin -> {
+                if (!passwordEncoder.matches("Admin@123", admin.getPassword())) {
+                    admin.setPassword(passwordEncoder.encode("Admin@123"));
+                    userRepository.save(admin);
+                }
+            }, () -> {
                 User admin = new User("Library Admin", "admin@library.com", passwordEncoder.encode("Admin@123"), Role.ADMIN);
                 userRepository.save(admin);
-            }
+            });
+
+            // Ensure sample student passwords are valid
+            userRepository.findByEmail("john.doe@student.com").ifPresent(student -> {
+                if (!passwordEncoder.matches("Student@123", student.getPassword())) {
+                    student.setPassword(passwordEncoder.encode("Student@123"));
+                    userRepository.save(student);
+                }
+            });
+            userRepository.findByEmail("jane.smith@student.com").ifPresent(student -> {
+                if (!passwordEncoder.matches("Student@123", student.getPassword())) {
+                    student.setPassword(passwordEncoder.encode("Student@123"));
+                    userRepository.save(student);
+                }
+            });
 
             // Seed Categories if empty
             if (categoryRepository.count() == 0) {
@@ -55,6 +74,7 @@ public class DataSeeder {
                     studentRepository.save(s2);
                 }
             }
+
         };
     }
 }

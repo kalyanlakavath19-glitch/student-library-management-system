@@ -3,8 +3,8 @@ USE student_library;
 
 -- Insert Admin User (Password: Admin@123)
 INSERT INTO users (name, email, password, role) VALUES 
-('Library Admin', 'admin@library.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'ADMIN')
-ON DUPLICATE KEY UPDATE id=id;
+('Library Admin', 'admin@library.com', '$2a$10$ighrCUhy3JD0hqe6/guHlu4oFyA5ZtUCi4Dsu04euDCrh70AJgr0y', 'ADMIN')
+ON DUPLICATE KEY UPDATE password='$2a$10$ighrCUhy3JD0hqe6/guHlu4oFyA5ZtUCi4Dsu04euDCrh70AJgr0y';
 
 -- Insert Sample Categories
 INSERT INTO categories (name, description) VALUES
@@ -26,9 +26,10 @@ ON DUPLICATE KEY UPDATE id=id;
 
 -- Insert Sample Students & Associated Users (Password: Student@123 -> BCrypt hash)
 INSERT INTO users (name, email, password, role) VALUES
-('John Doe', 'john.doe@student.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'STUDENT'),
-('Jane Smith', 'jane.smith@student.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'STUDENT')
-ON DUPLICATE KEY UPDATE id=id;
+('John Doe', 'john.doe@student.com', '$2a$10$3X5pLm/aJexj8Hh9OVykpO.wXW5MnCTp3gGfaOed2Bzq4v3toPYeu', 'STUDENT'),
+('Jane Smith', 'jane.smith@student.com', '$2a$10$3X5pLm/aJexj8Hh9OVykpO.wXW5MnCTp3gGfaOed2Bzq4v3toPYeu', 'STUDENT')
+ON DUPLICATE KEY UPDATE password=VALUES(password);
+
 
 INSERT INTO students (roll_number, department, student_year, phone, user_id) VALUES
 ('CSE2024001', 'Computer Science', 4, '9876543210', 2),
